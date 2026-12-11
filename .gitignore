@@ -1,0 +1,45 @@
+# ---- Secrets / environment ----
+.env
+.env.*
+!.env.example
+multiauth/.env
+multiauth/.env.*
+!multiauth/.env.example
+auth.json
+*.key
+*.pem
+
+# ---- Dependencies (install with `composer install` / `npm install`) ----
+multiauth/vendor/
+multiauth/node_modules/
+node_modules/
+
+# ---- Build output / caches ----
+/build/
+multiauth/public/build/
+multiauth/public/hot
+multiauth/public/storage
+multiauth/bootstrap/cache/*.php
+multiauth/.phpunit.cache/
+multiauth/.phpunit.result.cache
+# (multiauth/storage/** has Laravel's own .gitignore files that keep logs, sessions and caches out)
+
+# ---- Database dumps, archives, logs ----
+*.sql
+*.sql.gz
+*.zip
+*.log
+
+# ---- Template leftovers (sample PHP inside the SCSS sources, not part of the app) ----
+adminassets/sass/**/*.php
+
+# ---- Design references / local tools ----
+design-samples/
+
+# ---- OS / editor ----
+.DS_Store
+Thumbs.db
+desktop.ini
+.idea/
+.vscode/
+.fleet/

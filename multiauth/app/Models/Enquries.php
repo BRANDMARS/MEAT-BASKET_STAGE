@@ -1,0 +1,43 @@
+<?php
+namespace App\Models;
+use Illuminate\Database\Eloquent\Model;
+use Eloquent;
+
+class Enquries extends Model {
+	/**
+	* The database table used by the model.
+	*
+	* @var string
+	*/	
+	protected $table = 'enquries';
+	/**
+     * Attributes that should be mass-assignable.
+     *
+     * @var array
+     */
+    protected $fillable = ['name','email','phone','subject','message','created_at', 'updated_at', 'status'];
+
+    /**
+     * The attributes excluded from the model's JSON form.
+     *
+     * @var array
+     */
+    protected $hidden = [];
+
+    /**
+     * The attributes that should be casted to native types.
+     *
+     * @var array
+     */
+    protected $casts = [];
+	/**
+     * The attributes that should be mutated to dates.
+     *
+     * @var array
+     */
+    protected $dates = ['created_at', 'updated_at'];	
+	
+	 public function venderservice() {
+            return $this->hasMany('App\Models\venderservice');
+        }
+}
