@@ -1,5 +1,8 @@
 {{-- Shared <head> tags: viewport, fonts, icons --}}
     <meta charset="UTF-8">
+    @unless (config('app.search_indexing'))
+    <meta name="robots" content="noindex, nofollow">
+    @endunless
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
     <meta name="format-detection" content="telephone=no">
     <meta name="description" content="{{ $mbSiteName }} – fresh meat, seafood and dairy in Irving &amp; Frisco, TX. Order online for delivery 6 PM – 9 PM or store pickup.">

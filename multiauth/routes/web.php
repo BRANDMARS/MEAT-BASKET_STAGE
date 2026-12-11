@@ -1,6 +1,14 @@
 <?php
   
 use Illuminate\Support\Facades\Route;
+
+// robots.txt: blocks all crawlers unless SEARCH_INDEXING=true (live site only)
+Route::get('/robots.txt', function () {
+    $body = config('app.search_indexing')
+        ? "User-agent: *\nDisallow:\n"
+        : "User-agent: *\nDisallow: /\n";
+    return response($body, 200)->header('Content-Type', 'text/plain; charset=UTF-8');
+});
   
 use App\Http\Controllers\HomeController;
 

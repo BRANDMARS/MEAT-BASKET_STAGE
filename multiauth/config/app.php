@@ -60,6 +60,12 @@ return [
     'asset_url' => env('ASSET_URL'),
 
     /*
+    | Search engine indexing. Off (noindex + robots.txt "Disallow: /") unless
+    | SEARCH_INDEXING=true. Set it to true ONLY in the live site's .env.
+    */
+    'search_indexing' => (bool) env('SEARCH_INDEXING', false),
+
+    /*
     |--------------------------------------------------------------------------
     | Application Timezone
     |--------------------------------------------------------------------------
