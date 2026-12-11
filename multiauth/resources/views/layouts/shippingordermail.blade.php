@@ -221,7 +221,7 @@
             <div class="table-list-info">
               <a href="#">
                 <div class="table-list-img">
-                  <img src="assets/img/product/p1.png" alt="">
+                  <img src="{{ asset('assets/img/products/' . optional($products->find($row->pid))->simage) }}" alt="{{ optional($products->find($row->pid))->name }}" width="60" style="max-width:60px;height:auto">
                 </div>
                 <div class="table-list-content">
                   <h6>{{$products->find($row->pid)->name}}</h6>
